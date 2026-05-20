@@ -1,49 +1,21 @@
-# Starlight Starter Kit: Basics
+# Sentry meta tag insertion bug
 
-[![Built with Starlight](https://astro.badg.es/v2/built-with-starlight/tiny.svg)](https://starlight.astro.build)
+Sentry Astro inserts `<meta name="sentry-route-name">` tag after instances of the `<head>` string in the page's HTML source in data attributes.
 
-```
-npm create astro@latest -- --template starlight
-```
+To reproduce, `npm install`, `npm run dev` and navigate to `http://localhost:4321/foo`.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+If you hover over the code block rendered by Astro Starlight, you'll see unexpected content.
 
-## 🚀 Project Structure
+![](./SCR-20260520-ncnd.png)
 
-Inside of your Astro + Starlight project, you'll see the following folders and files:
+## HTML comparison
 
-```
-.
-├── public/
-├── src/
-│   ├── assets/
-│   ├── content/
-│   │   └── docs/
-│   └── content.config.ts
-├── astro.config.mjs
-├── package.json
-└── tsconfig.json
+This is a HTML snippet of the above component as it is rendered when Sentry is not included in the project:
+```html
+<button title="Copy to clipboard" data-copied="Copied!" data-code="<!DOCTYPE html><html>  <head>    <meta charset=&#x22;UTF-8&#x22;><title>{% block title %}Welcome to Storyblok!{% endblock %}</title>    {% block stylesheets %}    {% endblock %}    {% block javascripts %}    {% endblock %}  </head>  <body>    <div class=&#x22;container&#x22;>      {% block body %}{% endblock %}    </div>  </body></html>"><div></div></button>
 ```
 
-Starlight looks for `.md` or `.mdx` files in the `src/content/docs/` directory. Each file is exposed as a route based on its file name.
-
-Images can be added to `src/assets/` and embedded in Markdown with a relative link.
-
-Static assets, like favicons, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Check out [Starlight’s docs](https://starlight.astro.build/), read [the Astro documentation](https://docs.astro.build), or jump into the [Astro Discord server](https://astro.build/chat).
+Same component snippet with Sentry included in the project:
+```html
+<button title="Copy to clipboard" data-copied="Copied!" data-code="<!DOCTYPE html><html>  <head><meta name="sentry-route-name" content="%2F%5B...slug%5D"/>    <meta charset=&#x22;UTF-8&#x22;><title>{% block title %}Welcome to Storyblok!{% endblock %}</title>    {% block stylesheets %}    {% endblock %}    {% block javascripts %}    {% endblock %}  </head>  <body>    <div class=&#x22;container&#x22;>      {% block body %}{% endblock %}    </div>  </body></html>"><div></div></button>
+```
