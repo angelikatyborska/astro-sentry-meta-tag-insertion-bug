@@ -10,7 +10,10 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/node": "^10.1.1",
     "@astrojs/starlight": "^0.39.2",
+    "@sentry/astro": "^10.53.1",
+    "@sentry/profiling-node": "^10.53.1",
     "astro": "^6.3.1",
     "sharp": "^0.34.5"
   }

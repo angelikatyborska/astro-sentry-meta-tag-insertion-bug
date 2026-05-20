@@ -1,0 +1,38 @@
+---
+import { Code } from "@astrojs/starlight/components"
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+
+export const prerender = true;
+
+let { slug } = Astro.params;
+
+export const getStaticPaths = (async () => {
+  return [{ params: { slug: 'foo' }}]
+}) satisfies GetStaticPaths;
+---
+<StarlightPage frontmatter={{ description: '', title: slug }}>
+  <h2>{slug}</h2>
+<Code code={
+`
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+<title>{% block title %}Welcome to Storyblok!{% endblock %}</title>
+
+    {% block stylesheets %}
+    {% endblock %}
+    {% block javascripts %}
+    {% endblock %}
+  </head>
+  <body>
+    <div class="container">
+      {% block body %}{% endblock %}
+    </div>
+  </body>
+</html>
+`
+}
+      lang="plaintext">
+</Code>
+</StarlightPage>
